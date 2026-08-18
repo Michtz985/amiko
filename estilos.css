@@ -1,0 +1,278 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0b0f19;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    overflow-x: hidden;
+    padding: 15px; /* Espacio de seguridad para pantallas móviles */
+}
+
+/* Telarañas de fondo fijas */
+#webCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999; 
+    pointer-events: none; /* Crucial: Permite que el dedo haga click en los botones reales "a través" del lienzo */
+}
+
+
+
+/* --- ESTILOS DEL SALUDO INICIAL (RESPONSIVE) --- */
+.saludo {
+    position: relative;
+    z-index: 2;
+    background: radial-gradient(circle, #e21b1b 40%, #b11313 100%);
+    padding: 30px 20px; /* Reducido para pantallas de celular */
+    border-radius: 20px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%; /* Ocupa el ancho disponible */
+    border: 4px solid #111;
+    box-shadow: 0 0 20px #e21b1b, 0 0 40px #0055ff, inset 0 0 20px rgba(0, 0, 0, 0.8);
+    animation: brilloSpidey 4s infinite alternate;
+}
+
+.saludo h2 {
+    color: #ffffff;
+    font-size: 2.2rem; /* Tamaño optimizado para móvil */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0px #111, -1px -1px 0px #111, 1px -1px 0px #111, -1px 1px 0px #111, 0px 0px 10px #0055ff;
+    margin-bottom: 15px;
+}
+
+.saludo p {
+    font-family: 'Arial', sans-serif;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+}
+
+.saludo button {
+    background: #0055ff;
+    color: white;
+    border: 3px solid #111;
+    padding: 12px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Impact', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 0px #003399, 0 8px 10px rgba(0,0,0,0.5);
+    width: 100%; /* Botón grande y fácil de presionar en teléfonos */
+    max-width: 280px;
+    -webkit-tap-highlight-color: transparent; /* Elimina parpadeo azul en móviles */
+}
+
+.saludo button:hover {
+    background: #e21b1b;
+    box-shadow: 0 5px 0px #a01010, 0 8px 15px rgba(226,27,27,0.4);
+}
+
+/* --- ESTILOS DE LA SECCIÓN DE ADENTRO (RESPONSIVE) --- */
+.contenido {
+    width: 100%;
+    max-width: 500px; /* Tamaño ideal para lectura vertical en smartphones */
+    padding: 10px 0;
+    z-index: 2;
+    animation: aparecerComic 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.comic-container {
+    background: #ffffff;
+    border: 4px solid #111;
+    border-radius: 4px;
+    padding: 20px 15px; /* Ajustado para aprovechar el espacio lateral */
+    box-shadow: 8px 8px 0px #ff0000; /* Sombra un poco más pequeña para móviles */
+}
+
+.comic-header {
+    text-align: center;
+    margin-bottom: 20px;
+    border-bottom: 4px double #111;
+    padding-bottom: 12px;
+}
+
+.comic-badge {
+    background: #ffe600;
+    color: #111;
+    font-weight: bold;
+    padding: 4px 12px;
+    border: 2px solid #111;
+    transform: rotate(-3deg);
+    display: inline-block;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+}
+
+.comic-header h1 {
+    font-size: 1.8rem; /* Ajustado para que el título no se corte */
+    color: #111;
+    text-shadow: 1px 1px 0px #ffe600;
+}
+
+.comic-card {
+    background: #f9f9f9;
+    border: 3px solid #111;
+    padding: 20px 15px;
+    position: relative;
+    margin-bottom: 25px;
+    background-image: radial-gradient(#ccc 10%, transparent 11%);
+    background-size: 10px 10px;
+}
+
+.spider-icon-mini {
+    font-size: 1.8rem;
+    position: absolute;
+    top: -18px;
+    left: 15px;
+    background: #ffffff;
+    padding: 0 5px;
+}
+
+.dedicatoria-texto {
+    font-family: 'Arial', sans-serif;
+    color: #222;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    font-style: italic;
+    font-weight: bold;
+    text-align: justify;
+}
+
+/* --- COLUMNA VERTICAL DE FOTOS GIRATORIAS (MOBILE FIRST) --- */
+.gallery-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Separación vertical en el celular */
+    margin-bottom: 25px;
+    width: 100%;
+}
+
+.flip-card {
+    background-color: transparent;
+    height: 200px; /* Altura perfecta para que la foto y el texto luzcan en vertical */
+    perspective: 1000px;
+    cursor: pointer;
+    width: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    border: 3px solid #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.flip-card-front {
+    background-color: #111;
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+.photo-label {
+    background: rgba(17, 17, 17, 0.8);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-family: 'Arial', sans-serif;
+}
+
+.flip-card-back {
+    background: radial-gradient(circle, #ff0000 40%, #0036d8 100%);
+    color: white;
+    transform: rotateY(180deg);
+}
+
+.flip-card-back p {
+    font-family: 'Arial', sans-serif;
+    font-size: 0.95rem;
+    font-weight: bold;
+    line-height: 1.4;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    margin: 0;
+}
+
+/* --- FOOTER Y FIRMAS --- */
+.comic-footer {
+    display: flex;
+    gap: 15px; /* Espacio entre botones de firma */
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.firma {
+    background: #111;
+    color: #fff;
+    padding: 12px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+    flex: 1; /* Hace que ambas firmas midan exactamente lo mismo en ancho */
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.firma:hover {
+    background: #e21b1b;
+}
+
+/* --- ANIMACIONES --- */
+@keyframes brilloSpidey {
+    0% { box-shadow: 0 0 15px #e21b1b, 0 0 30px #0055ff, inset 0 0 15px rgba(0,0,0,0.8); }
+    50% { box-shadow: 0 0 25px #0055ff, 0 0 40px #e21b1b, inset 0 0 20px rgba(0,0,0,0.6); }
+    100% { box-shadow: 0 0 15px #e21b1b, 0 0 45px #ffffff, inset 0 0 15px rgba(0,0,0,0.8); }
+}
+
+@keyframes aparecerComic {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* --- MEDIA QUERY PARA PANTALLAS EXTREMADAMENTE PEQUEÑAS (Menos de 360px ancho) --- */
+@media (max-width: 360px) {
+    .saludo h2 { font-size: 1.8rem; }
+    .comic-header h1 { font-size: 1.5rem; }
+    .flip-card { height: 180px; }
+    .flip-card-back p { font-size: 0.85rem; }
+}

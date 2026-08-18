@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="estilos.css">
+    <title>Friend - Spider-Man Edition</title>
+</head>
+<body>
+
+<!-- PANTALLA 1: Carta de saludo inicial -->
+<div class="saludo" id="cuadroSaludo">
+     <h2>¡Hey, Bro!</h2>
+     <p>Un gran poder conlleva una gran responsabilidad... ¡y una gran amistad!</p>
+     <button onclick="entrarPagina()">Entra aquiiiiii!</button>
+</div>
+
+<!-- PANTALLA 2: Contenido principal (Oculto al inicio) -->
+<div class="contenido" id="contenidoPrincipal" style="display: none;">
+    <main class="comic-container">
+        
+        <header class="comic-header">
+            <span class="comic-badge">EDICIÓN ESPECIAL</span>
+            <h1> UN GRAN AMIGO</h1>
+        </header>
+
+        <!-- Bloque de la Dedicatoria -->
+        <section class="comic-card">
+            <div class="spider-icon-mini">🕷️</div>
+            <p class="dedicatoria-texto">
+                "Hay personas que llegan para salvar el día sin necesidad de usar capa. Gracias por estar en cada batalla, por las risas compartidas y por demostrar lo que significa la verdadera lealtad."
+            </p>
+        </section>
+
+        <!-- Galería de 4 Fotos Giratorias Interactivas -->
+        <section class="gallery-container">
+            
+            <!-- Tarjeta 1 -->
+            <div class="flip-card" onclick="voltearTarjeta(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front" style="background-image: url('/amikos.png');">
+                        <span class="photo-label">Best</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>"Gracias por ser ese amigo que duplica las alegrías y divide las tristezas. ¡Eres el mejor!"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 2 -->
+            <div class="flip-card" onclick="voltearTarjeta(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front" style="background-image: url('/heart.png');">
+                        <span class="photo-label">Friends</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>"Un gran poder conlleva una gran responsabilidad... es por eso que me alegra haber conicido con alguien tan noble como tu bro."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 3 -->
+            <div class="flip-card" onclick="voltearTarjeta(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front" style="background-image: url('/spiderman.jpeg');">
+                        <span class="photo-label">Broo</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>"En este multiverso lleno de caos, me alegra saber que tu amistad es mi lugar seguro"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta 4 -->
+            <div class="flip-card" onclick="voltearTarjeta(this)">
+                <div class="flip-card-inner">
+                    <div class="flip-card-front" style="background-image: url('/oasis.jpg');">
+                        <span class="photo-label">Oasis</span>
+                    </div>
+                    <div class="flip-card-back">
+                        <p>Sabias quee...
+                            "“Wonderwall” de Oasis es una balada de rock de 1995. Aunque el público la interpreta como una romántica declaración de amor, su autor Noel Gallagher reveló años después que trata sobre un amigo imaginario que viene a salvarte de ti mismo"
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Firmas inferiores -->
+        <footer class="comic-footer">
+    <div class="firma" onclick="efectoFirma(this)">Alejandra ✍️</div>
+    <div class="firma" onclick="efectoFirma(this)">Hector 🕸️</div>
+</footer>
+
+    </main>
+</div>
+
+<!-- Enlace al archivo de lógica -->
+<script src="script.js"></script>
+</body>
+</html>
